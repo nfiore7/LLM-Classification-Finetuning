@@ -145,7 +145,7 @@ def main():
         tokenize_fn, batched=True, remove_columns=cols)
 
     # Model + Trainer
-    model = AutoModelForSequenceClassification.from_pretrained(model_path, num_labels=3)
+    model = AutoModelForSequenceClassification.from_pretrained(model_path, num_labels=3).float()  # force float32 weights
 
     def compute_metrics(eval_pred):
         logits, labels = eval_pred
@@ -161,7 +161,7 @@ def main():
         gradient_accumulation_steps=CFG.grad_accum,
         warmup_ratio=CFG.warmup_ratio,
         lr_scheduler_type="cosine",
-        fp16=torch.cuda.is_available(),
+        fp16=False,  # float32: the mixed-precision run stayed at chance level
         eval_strategy="epoch",
         save_strategy="no",
         logging_steps=100,
