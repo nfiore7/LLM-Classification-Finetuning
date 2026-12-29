@@ -37,6 +37,22 @@ python train.py
 
 Requires a CUDA GPU and Kaggle API credentials for the automatic data download.
 
-## Possible improvements
+## Limitations
 
-Longer context (`max_len=1024`), larger backbone (`deberta-v3-base/large`), swap-A/B test-time augmentation to reduce position bias, multi-seed ensembling, label smoothing.
+- Inputs are truncated (500 characters for the prompt, 800 per response, 512 tokens overall), so long answers are only partly seen.
+- The model reads A and B in a fixed order, so it may be sensitive to position bias.
+- This is an educational baseline, not a production reward model.
+
+## Roadmap
+
+- [ ] Report validation and leaderboard log loss
+- [ ] A/B swap test-time augmentation
+- [ ] Longer context (`max_len=1024`)
+- [ ] Larger backbone (`deberta-v3-base`)
+- [ ] Multi-seed ensembling and label smoothing
+
+Contributions and suggestions are welcome through issues and pull requests.
+
+## License
+
+Released under the [MIT License](LICENSE).
